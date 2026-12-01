@@ -1,0 +1,76 @@
+/*  
+Axel Alfonso Legaria Soriano
+302-A
+Programacion Orientada a Objetos
+La clase Hereda de Ventas
+*/
+
+
+public class Cliente {
+
+    private static final long serialVersionUID = 1L;
+    private int idCte;
+    private String nombre;
+    private String direccion;
+
+    public Cliente() {
+    }
+
+
+    public Cliente (int idCte, String nombre, String direccion ){
+        setIdCte(idCte);
+        setNombre(nombre);
+        setDireccion(direccion);
+    }
+     
+    public int gerId(){
+        return getIdCte();
+
+    }
+
+    public void imprimir (){
+        System.out.println(toString());
+    }
+
+    @Override
+    public String toString (){
+        return "Cliente [ID: " + getIdCte() + " | Nombre: " + getNombre() + " | Direccion: " + getDireccion() + "]";
+
+    }
+
+
+// setters y getters 
+    public int getIdCte (){
+        return idCte;
+    }
+
+    public void setIdCte ( int nuevoidCte){
+        if ( nuevoidCte > 0) {
+            idCte = nuevoidCte;
+        }
+    }
+
+    public String getNombre (){
+        return nombre;
+    }
+
+    public void setNombre( String nuevonombre){
+        if ( nuevonombre != null && !nuevonombre.trim().isEmpty()) {
+            nombre = nuevonombre;
+        }
+    }
+
+    public String getDireccion (){
+        return direccion;
+    }
+
+    public void setDireccion ( String nuevadireccion){
+        if (nuevadireccion != null && !nuevadireccion.trim().isEmpty()) {
+            direccion = nuevadireccion;
+        }
+
+    }
+
+
+
+}
