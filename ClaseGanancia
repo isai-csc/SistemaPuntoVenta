@@ -1,0 +1,76 @@
+
+import java.util.Date;
+import java.io.Serializable;
+/**
+ * Axel Alfonso Legaria Soriano
+ * 302-A
+ * Programacion Orientada a Objetos
+ * Clase Ganancia Agregacion de la clase Venta
+ **/
+
+public final class Ganancia {
+
+    private static final long serialVersionUID = 1L;
+    //private Venta venta;
+    private int idGanancia;
+    private Date fecha;
+    private float montoGanancia;
+
+    public Ganancia() {
+    }
+
+    public Ganancia (int idGanancia, Venta venta, Date fecha, float montoGanancia ){
+        setIdGanancia(idGanancia);
+        setFecha(fecha);
+        setMontoGanancia(montoGanancia);
+    }
+
+
+    public int getId() {
+        return getIdGanancia();
+    }
+
+    public void imprimir (){
+        System.out.println(toString());
+    }
+
+    @Override 
+    public String toString(){
+        String infoVenta = (venta != null) ? "Venta #" + venta.getId() : "Sin venta asiciada";
+        return "Ganancia [ID: " + getIdGanancia()
+        + " | " + infoVenta
+        + " | Fecha: " + getFecha()
+        + " | Monto: $" + getMontoGanancia() + "]";
+    }
+
+    public int getIdGanancia (){
+        return idGanancia;
+    }
+
+    public void setIdGanancia ( int nuevoIdGanancia){
+        if ( nuevoIdGanancia > 0) {
+            idGanancia = nuevoIdGanancia;
+        }
+    }
+
+    public Date getFecha (){
+        return fecha;
+    }
+
+    public void setFecha ( Date nuevaFecha){
+        if ( nuevaFecha != null) {
+            fecha = nuevaFecha;
+        }
+    }
+
+    public float getMontoGanancia (){
+        return montoGanancia;
+    }
+
+    public void setMontoGanancia ( float nuevoMontoGanancia){
+        if ( nuevoMontoGanancia >= 0) {
+            montoGanancia = nuevoMontoGanancia;
+        }
+    }
+
+}
