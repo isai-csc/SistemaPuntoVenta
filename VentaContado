@@ -1,0 +1,92 @@
+/**
+ * Axel Alfonso Legaria Soriano
+ * 302-A
+ * Programacion Orientada a Objetos
+ * Clase VentaContado que hereda de la clase Venta
+ */
+
+public class VentaContado extends Venta {
+
+    private float efectivo;
+    private float cambio;
+
+  
+    public VentaContado() {
+        super(); 
+        efectivo = 0.0f;
+        cambio = 0.0f;
+    }
+
+    
+    public VentaContado(int nuevoIdVenta, Cliente nuevoCliente, String nuevoCajero) {
+        super(nuevoIdVenta, nuevoCliente, nuevoCajero);
+        efectivo = 0.0f;
+        cambio = 0.0f;
+    }
+
+   
+    public boolean cobrar(float montoEfectivo) throws PagoInsuficienteException {
+        calcularTotalVta(); 
+        if (montoEfectivo < totalVenta) {
+            throw new PagoInsuficienteException("Pago insuficiente. Total a pagar: $" + totalVenta + ", recibido: $" + montoEfectivo);
+        }
+        setEfectivo(montoEfectivo);
+        setCambio(montoEfectivo - totalVenta);
+        return true;
+    }
+
+    
+    @Override
+    public void imprimirTicket() {
+        System.out.println("=========================================");
+        System.out.println("        TICKET DE VENTA DE CONTADO       ");
+        System.out.println("=========================================");
+        System.out.println("Folio:   " + getIdVenta());
+        System.out.println("Fecha:   " + getFecha());
+        System.out.println("Cajero:  " + getCajero());
+        System.out.println("Cliente: " + getCliente().getNombre());
+        System.out.println("-----------------------------------------");
+        for (Producto item : getItemsVenta()) {
+            float subtotal = item.getPrecioV() * item.getCantidad();
+            System.out.println(item.getCantidad() + " x " + item.getNombre() + " -> $" + subtotal);
+        }
+        System.out.println("-----------------------------------------");
+        System.out.println("TOTAL:    $" + getTotalVenta());
+        System.out.println("EFECTIVO: $" + getEfectivo());
+        System.out.println("CAMBIO:   $" + getCambio());
+        System.out.println("=========================================");
+    }
+
+    @Override
+    public String toString() {
+        return super.toString() + " | Tipo: Contado [Efectivo: $" + getEfectivo() + ", Cambio: $" + getCambio() + "]";
+    }
+
+    // --- GETTERS Y SETTERS CON FILTROS (SIN 'this') ---
+
+    public float getEfectivo() {
+        return efectivo;
+    }
+
+    public void setEfectivo(float nuevoEfectivo) {
+        if (nuevoEfectivo >= 0) {
+            efectivo = nuevoEfectivo;
+        } else {
+            System.out.println("Aviso: El efectivo no puede ser negativo.");
+            efectivo = 0.0f;
+        }
+    }
+
+    public float getCambio() {
+        return cambio;
+    }
+
+    public void setCambio(float nuevoCambio) {
+        if (nuevoCambio >= 0) {
+            cambio = nuevoCambio;
+        } else {
+            System.out.println("Aviso: El cambio no puede ser negativo.");
+            cambio = 0.0f;
+        }
+    }
+}
