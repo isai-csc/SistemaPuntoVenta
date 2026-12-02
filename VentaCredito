@@ -1,0 +1,131 @@
+/**
+ * Axel Alfonso Legaria Soriano
+ * 302-A
+ * Programacion Orientada a Objetos
+ * Clase VentaCredito Agregacion de la clase Venta
+ **/
+
+public class VentaCredito extends Venta {
+
+    private float saldoPendiente;
+    private float abonoInicial;
+    private boolean liquidada;
+
+    
+    public VentaCredito() {
+        super();
+        saldoPendiente = 0.0f;
+        abonoInicial = 0.0f;
+        liquidada = false;
+    }
+
+    
+    public VentaCredito(int nuevoIdVenta, Cliente nuevoCliente, String nuevoCajero, float nuevoAbonoIni) {
+        super(nuevoIdVenta, nuevoCliente, nuevoCajero);
+        setAbonoInicial(nuevoAbonoIni);
+        saldoPendiente = 0.0f;
+        liquidada = false;
+    }
+
+    
+    public void calcularSaldoInicial() {
+        calcularTotalVta();
+        float restante = totalVenta - abonoInicial;
+        if (restante <= 0) {
+            saldoPendiente = 0.0f;
+            liquidada = true;
+        } else {
+            saldoPendiente = restante;
+            liquidada = false;
+        }
+    }
+
+   
+    public boolean registrarAbono(float monto) throws PagoInsuficienteException {
+        if (monto <= 0) {
+            throw new PagoInsuficienteException("El monto del abono debe ser mayor a $0.");
+        }
+        if (liquidada || saldoPendiente <= 0) {
+            System.out.println("Aviso: Esta venta a crédito ya se encuentra liquidada.");
+            return false;
+        }
+        if (monto >= saldoPendiente) {
+            setSaldoPendiente(0.0f);
+            setLiquidada(true);
+        } else {
+            setSaldoPendiente(saldoPendiente - monto);
+            setLiquidada(false);
+        }
+        return true;
+    }
+
+    
+    @Override
+    public void imprimirTicket() {
+        System.out.println("=========================================");
+        System.out.println("       TICKET DE VENTA A CRÉDITO         ");
+        System.out.println("=========================================");
+        System.out.println("Folio:   " + getIdVenta());
+        System.out.println("Fecha:   " + getFecha());
+        System.out.println("Cajero:  " + getCajero());
+        System.out.println("Cliente: " + getCliente().getNombre());
+        System.out.println("-----------------------------------------");
+        for (Producto item : getItemsVenta()) {
+            float subtotal = item.getPrecioV() * item.getCantidad();
+            System.out.println(item.getCantidad() + " x " + item.getNombre() + " -> $" + subtotal);
+        }
+        System.out.println("-----------------------------------------");
+        System.out.println("TOTAL VENTA:     $" + getTotalVenta());
+        System.out.println("ABONO INICIAL:   $" + getAbonoInicial());
+        System.out.println("SALDO PENDIENTE: $" + getSaldoPendiente());
+        System.out.println("ESTADO:          " + (isLiquidada() ? "LIQUIDADA" : "PENDIENTE"));
+        System.out.println("=========================================");
+    }
+
+    @Override
+    public String toString() {
+        return super.toString() + " | Tipo: Crédito [Abono Ini: $" + getAbonoInicial()
+                + ", Saldo Pendiente: $" + getSaldoPendiente()
+                + ", Liquidada: " + isLiquidada() + "]";
+    }
+
+    
+
+    public float getSaldoPendiente() {
+        return saldoPendiente;
+    }
+
+    public void setSaldoPendiente(float nuevoSaldoPendiente) {
+        if (nuevoSaldoPendiente >= 0) {
+            saldoPendiente = nuevoSaldoPendiente;
+            if (saldoPendiente == 0.0f && totalVenta > 0) {
+                liquidada = true;
+            }
+        } else {
+            System.out.println("Aviso: El saldo pendiente no puede ser negativo. Se asignará 0.");
+            saldoPendiente = 0.0f;
+            liquidada = true;
+        }
+    }
+
+    public float getAbonoInicial() {
+        return abonoInicial;
+    }
+
+    public void setAbonoInicial(float nuevoAbonoInicial) {
+        if (nuevoAbonoInicial >= 0) {
+            abonoInicial = nuevoAbonoInicial;
+        } else {
+            System.out.println("Aviso: El abono inicial no puede ser negativo. Se asignará 0.");
+            abonoInicial = 0.0f;
+        }
+    }
+
+    public boolean isLiquidada() {
+        return liquidada;
+    }
+
+    public void setLiquidada(boolean nuevaLiquidada) {
+        liquidada = nuevaLiquidada;
+    }
+}
